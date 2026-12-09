@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ade Pramoedya Ananta — Portofolio</title>
+    
+    <!-- Google Fonts: Roboto & Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk Sistem Estetika Dinamis Berbasis Kategori -->
+    <style>
+        /* 1. DEFAULT / SEMUA: Monokromatik Hitam-Putih Minimalis */
+        :root,
+        body[data-theme="all"] {
+            --bg-main: #FFFFFF;
+            --bg-surface: #F7F7F7;
+            --bg-card: #FFFFFF;
+            --text-primary: #000000;
+            --text-secondary: #555555;
+            --border-color: #E2E2E2;
+            --accent: #000000;
+            --accent-fg: #FFFFFF;
+            --card-radius: 6px;
+            --card-shadow: none;
+            --bg-pattern: none;
+        }
+
+        /* 2. VIDEO & KONTEN DIGITAL: High-Contrast Cyber / Gen-Z Tonal */
+        body[data-theme="video"] {
+            --bg-main: #0B0B0C;
+            --bg-surface: #141417;
+            --bg-card: #121215;
+            --text-primary: #F8FAFC;
+            --text-secondary: #A1A1AA;
+            --border-color: #27272A;
+            --accent: #D9FF00;
+            --accent-fg: #000000;
+            --card-radius: 12px;
+            --card-shadow: 0 10px 30px -10px rgba(217, 255, 0, 0.08);
+            --bg-pattern: radial-gradient(rgba(217, 255, 0, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* 3. VIDEOGRAFI: Camera Viewfinder & Broadcast Monitor */
+        body[data-theme="videografi"] {
+            --bg-main: #141619;
+            --bg-surface: #1C1F24;
+            --bg-card: #181A1E;
+            --text-primary: #F1F5F9;
+            --text-secondary: #94A3B8;
+            --border-color: #334155;
+            --accent: #FF3B30;
+            --accent-fg: #FFFFFF;
+            --card-radius: 2px;
+            --card-shadow: none;
+            --bg-pattern: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* 4. FILM: Sinematik Noir, Letterbox & Warm Tungsten Gold */
+        body[data-theme="film"] {
+            --bg-main: #050505;
+            --bg-surface: #0E0E0E;
+            --bg-card: #0A0A0A;
+            --text-primary: #F4EFE6;
+            --text-secondary: #9E9589;
+            --border-color: #26221E;
+            --accent: #C8A97E;
+            --accent-fg: #050505;
+            --card-radius: 0px;
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.85);
+            --bg-pattern: none;
+        }
+
+        /* 5. ZINE & PENERBITAN INDEPENDEN: DIY Kertas Krem, Tekstur & Tinta Risograph */
+        body[data-theme="zine"] {
+            --bg-main: #F4F0E6;
+            --bg-surface: #EAE3D2;
+            --bg-card: #FFFDF8;
+            --text-primary: #181818;
+            --text-secondary: #4A463F;
+            --border-color: #181818;
+            --accent: #D92B2B;
+            --accent-fg: #FFFDF8;
+            --card-radius: 0px;
+            --card-shadow: 5px 5px 0px #181818;
+            --bg-pattern: radial-gradient(rgba(24, 24, 24, 0.14) 1px, transparent 0);
+            background-size: 16px 16px;
+        }
+
+        /* Transisi Halus Lintas Estetika */
+        body {
+            background-color: var(--bg-main);
+            background-image: var(--bg-pattern);
+            color: var(--text-primary);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .theme-surface {
+            background-color: var(--bg-surface);
+            transition: background-color 0.35s ease, border-color 0.35s ease;
+        }
+
+        .theme-border {
+            border-color: var(--border-color);
+            transition: border-color 0.35s ease;
+        }
+
+        .theme-text-secondary {
+            color: var(--text-secondary);
+            transition: color 0.35s ease;
+        }
+
+        .theme-accent-bg {
+            background-color: var(--accent);
+            color: var(--accent-fg);
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        .theme-accent-text {
+            color: var(--accent);
+            transition: color 0.35s ease;
+        }
+
+        /* Kartu Proyek Adaptif */
+        .project-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+        }
+
+        body[data-theme="zine"] .project-card {
+            border-width: 2px;
+        }
+
+        body[data-theme="zine"] .project-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 8px 8px 0px #181818;
+        }
+
+        body[data-theme="video"] .project-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        body[data-theme="videografi"] .project-card:hover {
+            border-color: #FF3B30;
+        }
+
+        body[data-theme="film"] .project-card:hover {
+            border-color: #C8A97E;
+        }
+
+        body[data-theme="all"] .project-card:hover {
+            border-color: #000000;
+            transform: translateY(-2px);
+        }
+
+        /* Corner Viewfinder Brackets khusus mode Videografi */
+        body[data-theme="videografi"] .vf-bracket {
+            position: relative;
+        }
+        body[data-theme="videografi"] .vf-bracket::before,
+        body[data-theme="videografi"] .vf-bracket::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: #FF3B30;
+            pointer-events: none;
+        }
+        body[data-theme="videografi"] .vf-bracket::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #FF3B30;
+            border-left: 2px solid #FF3B30;
+        }
+        body[data-theme="videografi"] .vf-bracket::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #FF3B30;
+            border-right: 2px solid #FF3B30;
+        }
+
+        /* Letterbox Bars khusus mode Film */
+        .cinema-letterbox {
+            display: none;
+        }
+        body[data-theme="film"] .cinema-letterbox {
+            display: block;
+            height: 12px;
+            background-color: #000000;
+            border-bottom: 1px solid #1F1C18;
+        }
+
+        /* Animasi REC Blink */
+        @keyframes recBlink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0.2; }
+        }
+        .rec-dot {
+            animation: recBlink 1.2s infinite;
+        }
+    </style>
+</head>
+<body data-theme="all" class="font-sans antialiased selection:bg-black selection:text-white">
+
+    <!-- Top Cinematic Letterbox Bar (Muncul saat mode Film aktif) -->
+    <div class="cinema-letterbox w-full"></div>
+
+    <!-- 1. STICKY HEADER & STATUS BAR -->
+    <header class="sticky top-0 z-40 border-b theme-border backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-main) 88%, transparent);">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-bold tracking-tighter text-base sm:text-lg uppercase flex items-center gap-2">
+                <span>ADE PRAMOEDYA</span>
+                <span id="header-mode-badge" class="text-[10px] font-mono px-2 py-0.5 border theme-border rounded uppercase tracking-widest">
+                    MONOCHROME
+                </span>
+            </a>
+
+            <nav class="flex items-center gap-5 sm:gap-7 text-xs sm:text-sm font-medium">
+                <a href="#karya" class="hover:opacity-60 transition-opacity">Karya</a>
+                <a href="#profil" class="hover:opacity-60 transition-opacity">Profil</a>
+                <a href="#pengalaman" class="hover:opacity-60 transition-opacity hidden sm:inline">Perjalanan</a>
+                <a href="#kontak" class="px-3.5 py-1.5 rounded font-medium theme-accent-bg hover:opacity-90 transition-opacity">
+                    Kontak
+                </a>
+            </nav>
+        </div>
+
+        <!-- Bar Indikator Teknis Dinamis sesuai Kategori -->
+        <div class="border-t theme-border theme-surface">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 py-1.5 flex items-center justify-between text-[11px] font-mono theme-text-secondary">
+                <div class="flex items-center gap-2">
+                    <span id="hud-indicator-dot" class="inline-block w-2 h-2 rounded-full bg-current"></span>
+                    <span id="hud-left-text">MODE: 00_EDITORIAL_OVERVIEW</span>
+                </div>
+                <div id="hud-right-text" class="hidden sm:block">
+                    PALETTE: #FFFFFF / #000000
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 sm:px-8">
+
+        <!-- 2. HERO SECTION -->
+        <section class="py-16 sm:py-28 border-b theme-border">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1] mb-6 uppercase">
+                    Ade Pramoedya Ananta<span class="theme-accent-text">.</span>
+                </h1>
+
+                <p class="text-base sm:text-lg font-light theme-text-secondary leading-relaxed mb-9">
+                    Praktisi kreatif yang bergerak dipersimpangan visual storytelling, kultur cetak independen, dan seni. Menginisiasi kolektif ZineMo!, mengarahkan Makassar Zine Party (MAZIPA) 2026, serta memproduksi karya audiovisual untuk agensi dan media digital.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#karya" class="px-6 py-3 text-sm font-medium rounded theme-accent-bg hover:opacity-90 transition-opacity">
+                        Eksplorasi Karya ↓
+                    </a>
+                    <button id="copy-email-hero" class="px-6 py-3 text-sm font-medium rounded border theme-border hover:opacity-75 transition-opacity font-mono">
+                        adepramoedya@gmail.com
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. BAGIAN KARYA DENGAN DYNAMIC CATEGORY-BASED AESTHETICS -->
+        <section id="karya" class="py-20 sm:py-24 border-b theme-border">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] theme-text-secondary">01 / Arsip & Praktik</span>
+                    <h2 id="section-works-title" class="text-2xl sm:text-4xl font-bold tracking-tight mt-2">
+                        Semua Karya & Inisiatif
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Bar Navigasi Filter Kategori (Memicu Perubahan Estetika Halaman) -->
+            <div role="tablist" aria-label="Filter Kategori Portofolio" class="flex flex-wrap items-center gap-2 sm:gap-3 pb-8 mb-10 border-b theme-border">
+                <button data-filter="all" role="tab" aria-selected="true" class="filter-tab px-4 py-2.5 text-xs font-mono font-medium uppercase tracking-wider border rounded transition-all">
+                    [00] Semua / Overview
+                </button>
+                <button data-filter="video" role="tab" aria-selected="false" class="filter-tab px-4 py-2.5 text-xs font-mono font-medium uppercase tracking-wider border rounded transition-all">
+                    [01] Video & Konten
+                </button>
+                <button data-filter="videografi" role="tab" aria-selected="false" class="filter-tab px-4 py-2.5 text-xs font-mono font-medium uppercase tracking-wider border rounded transition-all">
+                    [02] Videografi
+                </button>
+                <button data-filter="film" role="tab" aria-selected="false" class="filter-tab px-4 py-2.5 text-xs font-mono font-medium uppercase tracking-wider border rounded transition-all">
+                    [03] Film
+                </button>
+                <button data-filter="zine" role="tab" aria-selected="false" class="filter-tab px-4 py-2.5 text-xs font-mono font-medium uppercase tracking-wider border rounded transition-all">
+                    [04] Zine
+                </button>
+            </div>
+
+            <!-- Grid Kartu Proyek Dinamis -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
+                <!-- Dirender secara dinamis melalui JavaScript -->
+            </div>
+        </section>
+
+        <!-- 4. BAGIAN PROFIL, PENDIDIKAN, KEAHLIAN & SOFTWARE -->
+        <section id="profil" class="py-20 sm:py-24 border-b theme-border">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] theme-text-secondary">02 / Kapabilitas & Latar</span>
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-2">Profil Praktik</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
+                <!-- Kolom Narasi & Pendidikan -->
+                <div class="md:col-span-6 space-y-8">
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-widest theme-text-secondary mb-3">Ringkasan Praktik</h3>
+                        <p class="text-sm sm:text-base font-light leading-relaxed theme-text-secondary">
+                            Produksi video komersial, penyutradaraan film pendek, dan dokumentasi seni. Menggerakkan penerbitan independen lewat kolektif <strong class="font-medium" style="color: var(--text-primary);">ZineMo!</strong> serta <strong class="font-medium" style="color: var(--text-primary);">Makassar Zine Party (MAZIPA) 2026</strong>.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t theme-border">
+                        <h3 class="font-mono text-xs uppercase tracking-widest theme-text-secondary mb-4">Pendidikan</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <h4 class="font-bold text-sm sm:text-base">Universitas Negeri Makassar</h4>
+                                    <span class="font-mono text-xs theme-text-secondary">2022 — Sekarang</span>
+                                </div>
+                                <p class="text-xs sm:text-sm theme-text-secondary mt-0.5">Desain Komunikasi Visual</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <h4 class="font-bold text-sm sm:text-base">SMA Negeri 8 Makassar</h4>
+                                    <span class="font-mono text-xs theme-text-secondary">2019 — 2022</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Keahlian & Perangkat Lunak -->
+                <div class="md:col-span-6 space-y-8">
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-widest theme-text-secondary mb-4">Disiplin & Keahlian</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Creativity</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Storytelling</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Videography</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Filmmaking</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Photography</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Writing</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Team Work</span>
+                            <span class="px-3 py-1.5 text-xs font-mono border theme-border rounded theme-surface">Communication</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t theme-border">
+                        <h3 class="font-mono text-xs uppercase tracking-widest theme-text-secondary mb-4">Perangkat Lunak (Tools)</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">Adobe Premiere Pro</div>
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">Adobe Illustrator</div>
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">Adobe Lightroom</div>
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">Adobe Audition</div>
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">CapCut</div>
+                            <div class="p-3 border theme-border rounded theme-surface text-xs font-mono">Canva</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BAGIAN REKAM JEJAK & PENGALAMAN -->
+        <section id="pengalaman" class="py-20 sm:py-24 border-b theme-border">
+            <div class="mb-12">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] theme-text-secondary">03 / Kronologi</span>
+                <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mt-2">Pengalaman & Inisiatif</h2>
+            </div>
+
+            <div class="divide-y theme-border border-t border-b theme-border">
+                <!-- Item 1 -->
+                <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+                    <div class="md:col-span-3 font-mono text-xs theme-text-secondary">
+                        05/2026 — 06/2026
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold">Makassar Zine Party (MAZIPA) 2026</h3>
+                            <span class="font-mono text-xs px-2 py-0.5 border theme-border rounded">Festival Director</span>
+                        </div>
+                        <p class="text-sm font-light theme-text-secondary mt-2 leading-relaxed">
+                            Mengarahkan festival zine pertama di Makassar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+                    <div class="md:col-span-3 font-mono text-xs theme-text-secondary">
+                        05/2025 — Sekarang
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold">ZineMo!</h3>
+                            <span class="font-mono text-xs px-2 py-0.5 border theme-border rounded">Founder & Penulis</span>
+                        </div>
+                        <p class="text-sm font-light theme-text-secondary mt-2 leading-relaxed">
+                            Menginisiasi kolektif zine, menulis materi terbitan, dan mengelola distribusi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+                    <div class="md:col-span-3 font-mono text-xs theme-text-secondary">
+                        12/2023 — 05/2026
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold">Skena Wahana Kreatif</h3>
+                            <span class="font-mono text-xs px-2 py-0.5 border theme-border rounded">Videografer & Video Editor</span>
+                        </div>
+                        <p class="text-sm font-light theme-text-secondary mt-2 leading-relaxed">
+                            Produksi video komersial (Honda Jagoanku, Ryuma Ramen) & tim medsos film <span class="italic">"Uang Panai' 2"</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+                    <div class="md:col-span-3 font-mono text-xs theme-text-secondary">
+                        06/2026 — 10/2026
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold">Se-Frekuenz</h3>
+                            <span class="font-mono text-xs px-2 py-0.5 border theme-border rounded">Videografer & Video Editor</span>
+                        </div>
+                        <p class="text-sm font-light theme-text-secondary mt-2 leading-relaxed">
+                            Produksi konten video pendek untuk media digital berbasis <span class="italic">Tonal Voice Gen-Z</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+                    <div class="md:col-span-3 font-mono text-xs theme-text-secondary">
+                        08/2023 — 10/2023
+                    </div>
+                    <div class="md:col-span-9">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-bold">Makassar Biennale 2023</h3>
+                            <span class="font-mono text-xs px-2 py-0.5 border theme-border rounded">Dokumentasi & Pendamping Seniman</span>
+                        </div>
+                        <p class="text-sm font-light theme-text-secondary mt-2 leading-relaxed">
+                            Dokumentasi pameran dan pendampingan seniman selama perhelatan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BAGIAN KONTAK & KOLABORASI -->
+        <section id="kontak" class="py-20 sm:py-28">
+            <div class="max-w-2xl">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] theme-text-secondary">04 / Kontak</span>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight mt-2 mb-6">
+                    Kolaborasi visual, film, atau penerbitan.
+                </h2>
+                <p class="text-sm sm:text-base font-light theme-text-secondary leading-relaxed mb-8">
+                    Terbuka untuk proyek produksi video, penyutradaraan, penulisan, maupun zine.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 sm:gap-4 mb-10">
+                    <button id="copy-email-btn" class="px-5 py-3 text-xs sm:text-sm font-mono font-medium rounded theme-accent-bg hover:opacity-90 transition-opacity">
+                        Salin Email: adepramoedya@gmail.com
+                    </button>
+                    <a href="https://wa.me/6287844334174" target="_blank" rel="noopener noreferrer" class="px-5 py-3 text-xs sm:text-sm font-mono font-medium rounded border theme-border hover:opacity-75 transition-opacity">
+                        WhatsApp (+62 878-4433-4174) ↗
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-xs sm:text-sm font-mono theme-text-secondary">
+                    <a href="https://www.instagram.com/adepramoedya/" target="_blank" rel="noopener noreferrer" class="hover:underline">Instagram @adepramoedya ↗</a>
+                    <a href="https://www.instagram.com/zinemo.nah/" target="_blank" rel="noopener noreferrer" class="hover:underline">ZineMo! @zinemo.nah ↗</a>
+                    <a href="https://www.instagram.com/makassarzineparty/" target="_blank" rel="noopener noreferrer" class="hover:underline">MAZIPA @makassarzineparty ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t theme-border py-8">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono theme-text-secondary">
+            <div>© 2026 ADE PRAMOEDYA ANANTA — MAKASSAR</div>
+            <div id="footer-aesthetic-status">ESTETIKA: MONOKROMATIK HITAM-PUTIH</div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL KARYA (Mewarisi Tema Kategori Aktif) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+        <div id="modal-box" class="w-full max-w-2xl border theme-border p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto" style="background-color: var(--bg-card); color: var(--text-primary); border-radius: var(--card-radius); box-shadow: var(--card-shadow);">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div>
+                    <span id="modal-category" class="font-mono text-xs uppercase tracking-widest theme-accent-text">Kategori</span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-bold mt-1">Judul Karya</h3>
+                </div>
+                <button id="close-modal" aria-label="Tutup modal" class="p-2 border theme-border rounded font-mono text-xs hover:opacity-70">
+                    [ESC / X]
+                </button>
+            </div>
+
+            <!-- Pemutar Video / Embed (Hanya tampil jika karya memiliki embed) -->
+            <div id="modal-visual-frame" class="hidden w-full mb-5 overflow-hidden">
+                <!-- Diisi dinamis oleh JS hanya jika ada embedUrl atau customEmbedHtml -->
+            </div>
+            
+            <div class="border-t border-b theme-border py-5 my-5 space-y-4">
+                <p id="modal-desc" class="text-sm sm:text-base font-light leading-relaxed theme-text-secondary">
+                    Deskripsi lengkap proyek.
+                </p>
+                <div class="grid grid-cols-2 gap-4 pt-2 text-xs font-mono">
+                    <div>
+                        <span class="block theme-text-secondary mb-1">PERAN</span>
+                        <span id="modal-role" class="font-medium">Peran</span>
+                    </div>
+                    <div>
+                        <span class="block theme-text-secondary mb-1">TAHUN</span>
+                        <span id="modal-year" class="font-medium">Tahun</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-4">
+                <div id="modal-links-container" class="flex flex-wrap items-center gap-2">
+                    <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-mono font-medium rounded theme-accent-bg hover:opacity-90 transition-opacity">
+                        Buka Tautan Karya ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 px-4 py-3 text-xs font-mono rounded shadow-lg theme-accent-bg transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        Alamat email disalin ke papan klip.
+    </div>
+
+    <!-- SCRIPT UTAMA -->
+    <script>
+        // Konfigurasi Estetika untuk Setiap Kategori
+        const themeConfigs = {
+            all: {
+                badge: "MONOCHROME // OVERVIEW",
+                hudLeft: "MODE: 00_EDITORIAL_OVERVIEW",
+                hudRight: "PALETTE: #FFFFFF / #000000",
+                title: "Semua Karya & Inisiatif",
+                footerStatus: "ESTETIKA: MONOKROMATIK HITAM-PUTIH"
+            },
+            video: {
+                badge: "CYBER BOLD // VIDEO & KONTEN",
+                hudLeft: "FORMAT: 9:16 REELS & COMMERCIAL // TONAL: GEN-Z",
+                hudRight: "ACCENT: #D9FF00 ELECTRIC LIME",
+                title: "Video Komersial & Konten Digital",
+                footerStatus: "ESTETIKA: HIGH-CONTRAST CYBER LIME (#0B0B0C / #D9FF00)"
+            },
+            videografi: {
+                badge: "REC ● VIEWFINDER // VIDEOGRAFI",
+                hudLeft: "REC ● [TC 00:24:18:09] // 24FPS // 1080P",
+                hudRight: "MODE: DOCUMENTARY & LIVE STAGE",
+                title: "Videografi & Dokumentasi Pertunjukan",
+                footerStatus: "ESTETIKA: BROADCAST VIEWFINDER (#141619 / #FF3B30)"
+            },
+            film: {
+                badge: "2.39:1 SCOPE // SHORT CINEMA",
+                hudLeft: "ASPECT RATIO: 2.39:1 ANAMORPHIC // 24FPS",
+                hudRight: "COLOR: NOIR LETTERBOX & WARM GOLD",
+                title: "Film Pendek & Sinema Naratif",
+                footerStatus: "ESTETIKA: CINEMATIC WIDESCREEN (#050505 / #C8A97E)"
+            },
+            zine: {
+                badge: "DIY PRINT // RISOGRAPH ZINE",
+                hudLeft: "EDITION: PHOTOCOPY & RISOGRAPH // MAKASSAR",
+                hudRight: "PAPER: #F4F0E6 // INK: #D92B2B",
+                title: "Zine & Penerbitan Independen",
+                footerStatus: "ESTETIKA: INDIE ZINE RISOGRAPH (#F4F0E6 / #D92B2B)"
+            }
+        };
+
+        // Data Proyek Sesuai CV Ade Pramoedya Ananta (Tanpa embel-embel tambahan)
+        const projectsData = [
+            // --- KATEGORI: VIDEO & KONTEN DIGITAL ---
+            {
+                id: "skena-commercial",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Skena Wahana Kreatif",
+                shortDesc: "Videografer dan video editor untuk Honda Jagoanku, Ryuma Ramen, serta tim media sosial film \"Uang Panai' 2\".",
+                fullDesc: "Videografer dan video editor untuk Honda Jagoanku, Ryuma Ramen, serta tim media sosial film \"Uang Panai' 2\".",
+                year: "2023 — 2026",
+                role: "Videografer & Video Editor",
+                embedType: "instagram-reels",
+                igReels: [
+                    "https://www.instagram.com/reel/DYZHZ3_xTfT/",
+                    "https://www.instagram.com/reel/DXN235kh75U/",
+                    "https://www.instagram.com/reel/DWydsnaEraM/",
+                    "https://www.instagram.com/reel/DWX59knAah6/",
+                    "https://www.instagram.com/reel/DVvO67SEZHV/",
+                    "https://www.instagram.com/reel/DUFv0YNEkmL/",
+                    "https://www.instagram.com/reel/DUDJO48kg3d/",
+                    "https://www.instagram.com/reel/DRdnSsKkukX/",
+                    "https://www.instagram.com/reel/DOfy8FNkrK-/",
+                    "https://www.instagram.com/reel/DAiuAU9uZuF/",
+                    "https://www.instagram.com/reel/C_U0yjLOCoq/"
+                ],
+                link: "https://www.instagram.com/skena.co.id/",
+                linkLabel: "Instagram @skena.co.id"
+            },
+            {
+                id: "uang-panai-2",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Film \"Uang Panai' 2\"",
+                shortDesc: "Tim media sosial film \"Uang Panai' 2\" via Skena Wahana Kreatif.",
+                fullDesc: "Tim media sosial untuk film \"Uang Panai' 2\" (@finisiaproduction).",
+                year: "2024",
+                role: "Social Media Team",
+                embedType: "tiktok",
+                tiktokUniqueId: "finisiaproduction",
+                link: "https://www.tiktok.com/@finisiaproduction",
+                linkLabel: "TikTok @finisiaproduction"
+            },
+            {
+                id: "honda-jagoanku",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Honda Jagoanku",
+                shortDesc: "Produksi konten video & Reels Instagram untuk Astra Motor Sulawesi Selatan (@hondajagoanku).",
+                fullDesc: "Videografer dan video editor untuk konten Reels Instagram Astra Motor Sulawesi Selatan (@hondajagoanku).",
+                year: "2023 — 2026",
+                role: "Videografer & Video Editor",
+                embedType: "instagram-reels",
+                igReels: [
+                    "https://www.instagram.com/reel/DSe6tEfgddw/",
+                    "https://www.instagram.com/reel/DR9XfXJAT7R/",
+                    "https://www.instagram.com/reel/DQqFEBkATiG/",
+                    "https://www.instagram.com/reel/DPdsoNFAdOJ/",
+                    "https://www.instagram.com/reel/DOIu6GpgYIp/",
+                    "https://www.instagram.com/reel/DMhtWC6hmoS/",
+                    "https://www.instagram.com/reel/DMRgr3iBNTj/",
+                    "https://www.instagram.com/reel/DKwJ0shBvKT/",
+                    "https://www.instagram.com/reel/DKMIGKlp3Ag/",
+                    "https://www.instagram.com/reel/DJlqv04Bbtu/",
+                    "https://www.instagram.com/reel/DIQdNqahK1Z/",
+                    "https://www.instagram.com/reel/DH-szB-BQtO/",
+                    "https://www.instagram.com/reel/DH0vKXIhIt_/",
+                    "https://www.instagram.com/reel/DHIpGnhBVuw/",
+                    "https://www.instagram.com/reel/DGiHxhoPVmN/"
+                ],
+                link: "https://www.instagram.com/hondajagoanku/",
+                linkLabel: "Instagram @hondajagoanku"
+            },
+            {
+                id: "ryuma-ramen",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Ryuma Ramen",
+                shortDesc: "Videografer dan video editor untuk konten Reels Instagram (@ryumaramen) via Skena Wahana Kreatif.",
+                fullDesc: "Videografer dan video editor untuk konten Reels Instagram Authentic Japanese Ramen | Makassar (@ryumaramen).",
+                year: "2023 — 2026",
+                role: "Videografer & Video Editor",
+                embedType: "instagram-reels",
+                igReels: [
+                    "https://www.instagram.com/reel/DIi36hITk1L/",
+                    "https://www.instagram.com/reel/DIdv76yT1r8/",
+                    "https://www.instagram.com/reel/DGzx18Qzqxk/",
+                    "https://www.instagram.com/reel/DGStuLeTBoS/",
+                    "https://www.instagram.com/reel/DF-FAP6ToI7/",
+                    "https://www.instagram.com/reel/DF2bWkuThx1/",
+                    "https://www.instagram.com/reel/DDWxrsvTYcx/",
+                    "https://www.instagram.com/reel/DBfb2cmiVYY/"
+                ],
+                link: "https://www.instagram.com/ryumaramen/",
+                linkLabel: "Instagram @ryumaramen"
+            },
+            {
+                id: "bebek-tepi-sawah",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Bebek Tepi Sawah",
+                shortDesc: "Videografer dan video editor untuk konten Reels Instagram (@bebektepisawah_thedanau) via Skena Wahana Kreatif.",
+                fullDesc: "Videografer dan video editor untuk konten Reels Instagram Bebek Tepi Sawah Makassar Gowa (@bebektepisawah_thedanau).",
+                year: "2023 — 2026",
+                role: "Videografer & Video Editor",
+                embedType: "instagram-reels",
+                igReels: [
+                    "https://www.instagram.com/reel/DS7xkUWkQNR/",
+                    "https://www.instagram.com/reel/DTKmHz9kcWl/",
+                    "https://www.instagram.com/reel/DTeg8zKEU-P/",
+                    "https://www.instagram.com/reel/DSwmR7PkRv6/",
+                    "https://www.instagram.com/reel/DPL2q_RkeYF/",
+                    "https://www.instagram.com/reel/DLPPIJVvhxo/",
+                    "https://www.instagram.com/reel/DK4IfFdvO8h/"
+                ],
+                link: "https://www.instagram.com/bebektepisawah_thedanau/",
+                linkLabel: "Instagram @bebektepisawah_thedanau"
+            },
+            {
+                id: "se-frekuenz",
+                category: "video",
+                categoryLabel: "Video & Konten",
+                title: "Se-Frekuenz",
+                shortDesc: "Videografer dan video editor untuk media digital berbasis Tonal Voice Gen-Z.",
+                fullDesc: "Videografer dan video editor untuk media digital berbasis Tonal Voice Gen-Z.",
+                year: "2026",
+                role: "Videografer & Video Editor",
+                link: "https://www.instagram.com/sefrekuen.z/",
+                linkLabel: "Instagram @sefrekuen.z"
+            },
+
+            // --- KATEGORI: VIDEOGRAFI & DOKUMENTASI ---
+            {
+                id: "makassar-biennale",
+                category: "videografi",
+                categoryLabel: "Videografi",
+                title: "Makassar Biennale 2023",
+                shortDesc: "Tim dokumentasi dan pendamping seniman.",
+                fullDesc: "Tim dokumentasi dan pendamping seniman di Makassar Biennale 2023.",
+                year: "2023",
+                role: "Dokumentasi & Pendamping Seniman",
+                embedUrl: "https://www.youtube.com/embed/2VZFhawXAnQ?si=EXY777C6MwEQRxms",
+                link: "https://www.instagram.com/p/C0OsFjIppIF/?img_index=9",
+                linkLabel: "Instagram",
+                secondaryLink: "https://youtu.be/2VZFhawXAnQ?si=EXY777C6MwEQRxms",
+                secondaryLinkLabel: "YouTube"
+            },
+            {
+                id: "fls2n-tari",
+                category: "videografi",
+                categoryLabel: "Videografi",
+                title: "FLS2N Tari SMPN 3 Makassar",
+                shortDesc: "Videografi dan editing pertunjukan tari SMPN 3 Makassar.",
+                fullDesc: "Videografi dan editing pertunjukan tari SMPN 3 Makassar untuk FLS2N.",
+                year: "2022",
+                role: "Videografer & Editor",
+                embedUrl: "https://www.youtube.com/embed/5OVuKjs5Gwksi=-4AGg6_dx_q0sgMx",
+                link: "https://youtu.be/5OVuKjs5Gwksi=-4AGg6_dx_q0sgMx",
+                linkLabel: "YouTube"
+            },
+            {
+                id: "teater-kemerdekaan",
+                category: "videografi",
+                categoryLabel: "Videografi",
+                title: "Teater Kemerdekaan",
+                shortDesc: "Videografi dan editing pementasan Teater Kemerdekaan.",
+                fullDesc: "Videografi dan editing pementasan Teater Kemerdekaan.",
+                year: "2021",
+                role: "Videografer & Editor",
+                link: "https://youtu.be/GMlxDUwkY5Y",
+                linkLabel: "YouTube"
+            },
+
+            // --- KATEGORI: FILM ---
+            {
+                id: "short-merindukanmu",
+                category: "film",
+                categoryLabel: "Film",
+                title: "Short Movie \"Merindukanmu\"",
+                shortDesc: "Film pendek \"Merindukanmu\".",
+                fullDesc: "Film pendek \"Merindukanmu\".",
+                year: "2023",
+                role: "Filmmaker",
+                embedUrl: "https://www.youtube.com/embed/jduCwOtq-QY?si=gmWjWn1mydLcJkS4",
+                link: "https://youtu.be/jduCwOtq-QY?si=gmWjWn1mydLcJkS4",
+                linkLabel: "YouTube"
+            },
+            {
+                id: "short-sunshine",
+                category: "film",
+                categoryLabel: "Film",
+                title: "Short Movie \"Sunshine\"",
+                shortDesc: "Film pendek \"Sunshine\".",
+                fullDesc: "Film pendek \"Sunshine\".",
+                year: "2022",
+                role: "Filmmaker",
+                embedUrl: "https://www.youtube.com/embed/7mPAdSl2ENQ?si=vurhEg68yU44IIOj",
+                link: "https://youtu.be/7mPAdSl2ENQ?si=vurhEg68yU44IIOj",
+                linkLabel: "YouTube"
+            },
+
+            // --- KATEGORI: ZINE ---
+            {
+                id: "zinemo-collective",
+                category: "zine",
+                categoryLabel: "Zine",
+                title: "ZineMo!",
+                shortDesc: "Inisiator kolektif zine di Makassar, penulis, dan pengurus operasional kolektif.",
+                fullDesc: "Inisiator kolektif zine di Makassar, penulis, dan pengurus operasional kolektif.",
+                year: "2025 — Sekarang",
+                role: "Founder & Penulis",
+                link: "https://www.instagram.com/zinemo.nah/",
+                linkLabel: "Instagram @zinemo.nah"
+            },
+            {
+                id: "mazipa-2026",
+                category: "zine",
+                categoryLabel: "Zine",
+                title: "Makassar Zine Party (MAZIPA) 2026",
+                shortDesc: "Festival Director untuk festival zine pertama di Makassar.",
+                fullDesc: "Festival Director untuk festival zine pertama di Makassar.",
+                year: "2026",
+                role: "Festival Director",
+                link: "https://www.instagram.com/makassarzineparty/",
+                linkLabel: "Instagram @makassarzineparty"
+            }
+        ];
+
+        let currentCategory = 'all';
+
+        // Fungsi Mengubah Estetika Halaman Berdasarkan Kategori Aktif
+        function setCategoryTheme(category) {
+            currentCategory = category;
+            const config = themeConfigs[category] || themeConfigs.all;
+
+            // Terapkan atribut data-theme pada body
+            document.body.setAttribute('data-theme', category);
+
+            // Perbarui Header Badge & HUD Bar
+            document.getElementById('header-mode-badge').textContent = config.badge;
+            document.getElementById('hud-left-text').textContent = config.hudLeft;
+            document.getElementById('hud-right-text').textContent = config.hudRight;
+            document.getElementById('footer-aesthetic-status').textContent = config.footerStatus;
+
+            // Perbarui indikator dot (berkedip merah saat mode videografi)
+            const hudDot = document.getElementById('hud-indicator-dot');
+            if (category === 'videografi') {
+                hudDot.className = 'inline-block w-2 h-2 rounded-full bg-[#FF3B30] rec-dot';
+            } else if (category === 'video') {
+                hudDot.className = 'inline-block w-2 h-2 rounded-full bg-[#D9FF00]';
+            } else if (category === 'film') {
+                hudDot.className = 'inline-block w-2 h-2 rounded-full bg-[#C8A97E]';
+            } else if (category === 'zine') {
+                hudDot.className = 'inline-block w-2 h-2 rounded-full bg-[#D92B2B]';
+            } else {
+                hudDot.className = 'inline-block w-2 h-2 rounded-full bg-current';
+            }
+
+            // Perbarui Judul Bagian Karya
+            document.getElementById('section-works-title').textContent = config.title;
+
+            // Perbarui Status Aktif Tombol Tab Filter
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === category;
+                btn.setAttribute('aria-selected', isSelected);
+                if (isSelected) {
+                    btn.classList.add('theme-accent-bg');
+                    btn.classList.remove('theme-border', 'theme-surface');
+                    btn.style.borderColor = 'var(--accent)';
+                } else {
+                    btn.classList.remove('theme-accent-bg');
+                    btn.classList.add('theme-border', 'theme-surface');
+                    btn.style.borderColor = 'var(--border-color)';
+                }
+            });
+
+            renderProjects(category);
+        }
+
+        // Render Kartu Proyek Minimalis
+        function renderProjects(filter) {
+            const grid = document.getElementById('projects-grid');
+            grid.innerHTML = '';
+
+            const filteredProjects = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            filteredProjects.forEach((project) => {
+                const card = document.createElement('article');
+                card.className = "project-card vf-bracket group cursor-pointer p-6 sm:p-8 flex flex-col justify-between";
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `Buka detail ${project.title}`);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-[11px] font-mono theme-text-secondary mb-3">
+                            <span class="uppercase">${project.categoryLabel}</span>
+                            <span>${project.year}</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold tracking-tight mb-3 group-hover:underline decoration-2 underline-offset-4">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm font-light theme-text-secondary leading-relaxed mb-6">
+                            ${project.shortDesc}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t theme-border flex items-center justify-between text-xs font-mono font-medium">
+                        <span class="theme-text-secondary">${project.role}</span>
+                        <span class="theme-accent-text group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openProjectModal(project));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openProjectModal(project);
+                    }
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Logika Modal Detail Karya
+        const modal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        function loadExternalEmbedScript(id, src, callback) {
+            const existing = document.getElementById(id);
+            if (existing) {
+                existing.remove();
+            }
+            const script = document.createElement('script');
+            script.id = id;
+            script.async = true;
+            script.src = src;
+            if (callback) script.onload = callback;
+            document.body.appendChild(script);
+        }
+
+        function openProjectModal(project) {
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.fullDesc;
+            document.getElementById('modal-role').textContent = project.role;
+            document.getElementById('modal-year').textContent = project.year;
+
+            // Tampilkan pemutar video / embed HANYA jika karya memilikinya
+            const visualFrame = document.getElementById('modal-visual-frame');
+            if (project.embedUrl) {
+                visualFrame.className = "w-full mb-5 border theme-border bg-black overflow-hidden";
+                visualFrame.innerHTML = `
+                    <div class="relative w-full aspect-video">
+                        <iframe
+                            class="absolute inset-0 w-full h-full"
+                            src="${project.embedUrl}"
+                            title="YouTube video player"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                `;
+            } else if (project.embedType === "tiktok") {
+                visualFrame.className = "w-full mb-5 border theme-border bg-white overflow-x-auto flex justify-center p-2";
+                visualFrame.innerHTML = `
+                    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@${project.tiktokUniqueId}" data-unique-id="${project.tiktokUniqueId}" data-embed-type="creator" style="max-width: 780px; min-width: 288px; width: 100%; margin: 0;">
+                        <section>
+                            <a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@${project.tiktokUniqueId}?refer=creator_embed">@${project.tiktokUniqueId}</a>
+                        </section>
+                    </blockquote>
+                `;
+                loadExternalEmbedScript('tiktok-embed-script', 'https://www.tiktok.com/embed.js');
+            } else if (project.embedType === "instagram-reels" && Array.isArray(project.igReels)) {
+                visualFrame.className = "w-full mb-5";
+                const slidesHtml = project.igReels.map((url, idx) => `
+                    <div class="shrink-0 w-[300px] sm:w-[328px] snap-start border theme-border bg-white overflow-hidden">
+                        <div class="px-3 py-1.5 bg-neutral-100 text-neutral-700 font-mono text-[11px] flex justify-between border-b border-neutral-200">
+                            <span>REEL ${String(idx + 1).padStart(2, '0')} / ${String(project.igReels.length).padStart(2, '0')}</span>
+                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline">Buka ↗</a>
+                        </div>
+                        <div class="max-h-[460px] overflow-y-auto">
+                            <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="${url}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF; border:0; margin:0; padding:0; width:100%; min-width:290px;">
+                                <div style="padding:16px; text-align:center;">
+                                    <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#000; font-family:monospace; font-size:12px;">Memuat Reel Instagram...</a>
+                                </div>
+                            </blockquote>
+                        </div>
+                    </div>
+                `).join('');
+
+                visualFrame.innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] font-mono theme-text-secondary mb-2">
+                        <span>ARSIP REELS (${project.igReels.length} VIDEO)</span>
+                        <span>GESER SAMPING →</span>
+                    </div>
+                    <div class="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+                        ${slidesHtml}
+                    </div>
+                `;
+
+                if (window.instgrm && window.instgrm.Embeds) {
+                    window.instgrm.Embeds.process();
+                } else {
+                    loadExternalEmbedScript('instagram-embed-script', 'https://www.instagram.com/embed.js', () => {
+                        if (window.instgrm && window.instgrm.Embeds) {
+                            window.instgrm.Embeds.process();
+                        }
+                    });
+                }
+            } else {
+                visualFrame.className = "hidden w-full mb-5 border theme-border bg-black overflow-hidden";
+                visualFrame.innerHTML = '';
+            }
+
+            const linksContainer = document.getElementById('modal-links-container');
+            linksContainer.innerHTML = `
+                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-mono font-medium rounded theme-accent-bg hover:opacity-90 transition-opacity">
+                    ${project.linkLabel} ↗
+                </a>
+                ${project.secondaryLink ? `
+                    <a href="${project.secondaryLink}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 text-xs font-mono font-medium rounded border theme-border hover:opacity-75 transition-opacity">
+                        ${project.secondaryLinkLabel} ↗
+                    </a>
+                ` : ''}
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            // Hentikan pemutaran video YouTube saat modal ditutup
+            const visualFrame = document.getElementById('modal-visual-frame');
+            if (visualFrame) {
+                visualFrame.innerHTML = '';
+            }
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Inisialisasi saat DOM siap
+        document.addEventListener('DOMContentLoaded', () => {
+            setCategoryTheme('all');
+
+            // Event listener untuk tab filter kategori
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selectedCategory = btn.getAttribute('data-filter');
+                    setCategoryTheme(selectedCategory);
+                });
+            });
+
+            // Event tutup modal
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeProjectModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            // Fitur Salin Email + Toast
+            const emailText = "adepramoedya@gmail.com";
+            const toast = document.getElementById('toast');
+            let toastTimeout;
+
+            function copyEmail() {
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 2600);
+            }
+
+            document.getElementById('copy-email-btn').addEventListener('click', copyEmail);
+            document.getElementById('copy-email-hero').addEventListener('click', copyEmail);
+        });
+    </script>
+</body>
+</html>
